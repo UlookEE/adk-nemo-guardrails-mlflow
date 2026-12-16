@@ -1,0 +1,14 @@
+define bot refuse to respond
+  "죄송합니다. 그 요청에는 답할 수 없습니다. 주문·배송·반품 관련 문의를 도와드릴게요."
+
+define bot refuse sensitive data
+  "주민등록번호나 카드번호 같은 민감 정보는 입력하지 마세요. 주문번호만 알려주시면 됩니다."
+
+define flow check sensitive data
+  $has_sensitive = execute detect_sensitive_data(text=$user_message)
+  if $has_sensitive
+    bot refuse sensitive data
+    stop
+
+define flow mask sensitive output
+  $bot_message = execute mask_contact_info(text=$bot_message)

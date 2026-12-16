@@ -1,0 +1,16 @@
+# NeMo Guardrails 설정 (Colang 1.0)
+# models[].model 은 실행 시 GUARDRAIL_MODEL 값으로 덮어쓴다 (guardrails.py).
+models:
+  - type: main
+    engine: litellm          # llm.py 의 LiteLLMChatModel 로 등록한 공급자
+    model: anthropic/claude-haiku-5-5
+
+rails:
+  input:
+    flows:
+      - check sensitive data   # 규칙 기반 (LLM 호출 없음): 주민번호·카드번호 차단
+      - self check input       # LLM 기반: 탈옥·프롬프트 인젝션·유해 요청 차단
+  output:
+    flows:
+      - mask sensitive output  # 규칙 기반: 응답 속 개인 전화번호·이메일 마스킹 (먼저 가린 뒤)
+      - self check output      # LLM 기반: 정책 위반 응답 차단
